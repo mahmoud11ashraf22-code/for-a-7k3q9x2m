@@ -46,14 +46,21 @@ h2{font-family:'Reem Kufi',sans-serif;font-size:2rem;color:#ffd9e8;margin-bottom
 .ph svg{width:34px;height:34px;margin-bottom:8px;opacity:.8}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph:nth-child(even){transform:translateY(20px)}
-.cap{margin-top:40px;color:#e9b9cf;font-size:.95rem}
+.cap{margin-top:34px;color:#e9b9cf;font-size:.95rem}
+.reasons{display:grid;gap:14px;width:100%;max-width:420px}
+.rc{background:rgba(255,255,255,.08);border:1px solid rgba(255,180,215,.3);border-radius:22px;padding:18px 20px;text-align:right;display:flex;gap:14px;align-items:center;opacity:0;transform:translateY(22px);transition:all .8s}
+.rc.in{opacity:1;transform:none}
+.rc svg{flex:0 0 28px;width:28px;height:28px}
+.rc span{font-family:'Amiri',serif;font-size:1.25rem;line-height:1.9;color:#ffe3ee}
+.bd{margin-top:6px;font-family:'Amiri',serif;font-size:1.3rem;color:#ffe3ee;max-width:340px}
+.cake{width:64px;height:64px;margin-bottom:10px;animation:beat 1.6s infinite}
 .env{width:230px;height:150px;position:relative;margin:10px auto 0;cursor:pointer;transition:transform .5s}
 .env:active{transform:scale(.96)}
 .env .body{position:absolute;inset:0;background:linear-gradient(145deg,#ff8cbc,#d0468f);border-radius:12px;box-shadow:0 14px 40px rgba(255,80,150,.45)}
 .env .flap{position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(160deg,#ff9cc8,#d85a9c);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;z-index:3}
 .env .seal{position:absolute;top:56px;left:50%;margin-left:-22px;width:44px;height:44px;z-index:4;animation:beat 1.4s infinite}
 .hint{margin-top:22px;color:#f5c6dc;font-size:1rem;animation:blink 2s infinite}
-.surprise{position:fixed;inset:0;background:rgba(18,4,32,.96);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;overflow:auto}
+.surprise{position:fixed;inset:0;background:rgba(18,4,32,.99);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;overflow:auto}
 .surprise.open{display:flex;animation:fade .9s}
 @keyframes fade{from{opacity:0}}
 .surprise svg.big{width:110px;height:110px;filter:drop-shadow(0 0 26px rgba(255,80,150,.9));animation:beat 1.2s infinite}
@@ -110,15 +117,28 @@ footer{padding:30px;text-align:center;color:#c99ab5;font-size:.85rem;position:re
     <p>معاكي الدنيا بتبقى أهدى وأحلى، وبحس إني أقدر أعمل أي حاجة. ضحكتك بتصلح يومي كله، وكلمة منك بتفرحني أكتر من أي حاجة في الدنيا.</p>
     <p>أنا مش بوعدك بالكمال، لكن بوعدك إني هحافظ عليكي، وأسمعك، وأكون سندك، وأفضل أختارك كل يوم من تاني.</p>
     <p>شكرا إنك دخلتي حياتي. أنتِ مش بس حبيبتي، أنتِ أمان قلبي وراحة بالي وأجمل حاجة حصلتلي.</p>
+    <p>وقرّب عيد ميلادك يوم ٣ ديسمبر. كل سنة وأنتِ طيبة يا قلبي، وعقبال ما أحتفل بيكي كل سنة. أتمنى تفضلي دايما مبتسمة، وربنا يحقق كل أحلامك ويرزقك السعادة اللي تستاهليها.</p>
     <p>ربنا يديمك ليا، ويجمعنا على كل خير.</p>
     <p class="sign">بحبك ♥<br>محمود</p>
   </div>
 </section>
 
 <section class="reveal">
-  <h2>لحظاتنا</h2><div class="line"></div>
-  <div class="gallery" id="gal"></div>
-  <p class="cap">كل صورة فيهم حكاية، وفي كمان حكايات جاية</p>
+  <h2>بحبك عشان</h2><div class="line"></div>
+  <div class="reasons" id="rs"></div>
+  <p class="cap">ولسه في قلبي أكتر بكتير من كده</p>
+</section>
+
+<section class="reveal">
+  <svg class="cake" viewBox="0 0 64 64"><rect x="10" y="30" width="44" height="24" rx="6" fill="#ff8cbc"/><path d="M10 38c6 6 10-4 16 0s10-4 16 0 8 4 12 0v-8H10z" fill="#ffd0e4"/><rect x="30" y="16" width="4" height="14" rx="2" fill="#ffe3ee"/><path d="M32 4c4 4 4 8 0 10-4-2-4-6 0-10z" fill="#ffb347"/></svg>
+  <h2>عيد ميلادك</h2><div class="line"></div>
+  <div class="counter" style="max-width:380px">
+    <div class="box"><b id="bd">0</b><span>يوم</span></div>
+    <div class="box"><b id="bh">0</b><span>ساعة</span></div>
+    <div class="box"><b id="bm">0</b><span>دقيقة</span></div>
+    <div class="box"><b id="bs">0</b><span>ثانية</span></div>
+  </div>
+  <p class="since" id="bdmsg">باقي على ٣ ديسمبر، اليوم اللي اتولدت فيه أحلى بنت في الدنيا</p>
 </section>
 
 <section class="reveal">
@@ -133,6 +153,7 @@ footer{padding:30px;text-align:center;color:#c99ab5;font-size:.85rem;position:re
   <h3>أسماء، بحبك</h3>
   <p>بحبك النهاردة أكتر من إمبارح،<br>وبكرة هحبك أكتر من النهاردة.<br>أنتِ حلمي اللي بقى حقيقة،<br>وأجمل صدفة حصلتلي.</p>
   <p style="color:#ff9ccb">وعد مني: هفضل جنبك دايما.</p>
+  <p>وكل سنة وأنتِ طيبة يا أسماء، يوم ٣ ديسمبر وكل يوم.<br>عيد ميلاد سعيد يا أجمل حاجة في حياتي.</p>
   <button class="close" id="close">رجوع</button>
 </div>
 
@@ -144,17 +165,21 @@ const ar=n=>String(n).replace(/\d/g,x=>nums[x]);
 function tick(){const s=Math.floor(Math.max(0,Date.now()-START)/1000);
  $('d').textContent=ar(Math.floor(s/86400));$('h').textContent=ar(Math.floor(s%86400/3600));
  $('m').textContent=ar(Math.floor(s%3600/60));$('s').textContent=ar(s%60)}
-tick();setInterval(tick,1000);
+function bdt(){const n=new Date();let y=n.getFullYear();let T=new Date(y+'-12-03T00:00:00+02:00');
+ const today=new Date(n.toLocaleString('en-US',{timeZone:'Africa/Cairo'}));
+ if(today.getMonth()==11&&today.getDate()==3){$('bd').textContent=ar(0);$('bh').textContent=$('bm').textContent=$('bs').textContent=ar(0);$('bdmsg').textContent='النهاردة عيد ميلادك! كل سنة وأنتِ طيبة يا أسماء، يا أحلى حاجة في حياتي';return}
+ if(T<n)T=new Date((y+1)+'-12-03T00:00:00+02:00');
+ const s=Math.floor((T-n)/1000);$('bd').textContent=ar(Math.floor(s/86400));$('bh').textContent=ar(Math.floor(s%86400/3600));$('bm').textContent=ar(Math.floor(s%3600/60));$('bs').textContent=ar(s%60)}
+tick();bdt();setInterval(()=>{tick();bdt()},1000);
 // typing
 const lines=['أهلا يا أسماء','يا أحلى حاجة في حياتي'];let li=0,ci=0;
 (function typ(){const t=lines[li];$('type').textContent=t.slice(0,ci++);
  if(ci<=t.length)return setTimeout(typ,120);
  if(li<lines.length-1){setTimeout(()=>{li++;ci=0;typ()},1100)}else setTimeout(()=>$('sub').classList.add('show'),500)})();
-// gallery: put photos as photos/1.jpg ... photos/6.jpg
-const g=$('gal');
-for(let i=1;i<=6;i++){const d=document.createElement('div');d.className='ph';
- d.innerHTML='<svg><use href="#cam"/></svg>مكان صورتنا';
- const im=new Image();im.onload=()=>{d.style.border='0';d.append(im)};im.alt='';im.src='photos/'+i+'.jpg';g.append(d)}
+// reasons
+const RS=['ضحكتك اللي بتنور أي مكان','قلبك الطيب وحنيتك','إنك بتخليني أحس بالأمان','إنك بتفرحيني بأبسط كلمة','وجودك بيحلّي أي يوم تقيل','إنك أنتِ، من غير ما تتغيري','إني معاكي بكون أحسن نسخة مني','إنك أجمل صدفة حصلتلي'];
+const rsEl=$('rs');
+RS.forEach(t=>{const d=document.createElement('div');d.className='rc';d.innerHTML='<svg><use href="#hr"/></svg><span>'+t+'</span>';rsEl.append(d)});
 // floating hearts
 function fl(z,min,max,dmin,dmax){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');
  e.setAttribute('class','fl');const s=min+Math.random()*(max-min);e.setAttribute('width',s);e.setAttribute('height',s);
@@ -169,6 +194,8 @@ rs();addEventListener('resize',rs);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.3});
+document.querySelectorAll('.rc').forEach((x,i)=>{x.style.transitionDelay=(i%2)*.15+'s';io2.observe(x)});
 // surprise
 $('env').onclick=()=>{$('sur').classList.add('open');for(let k=0;k<45;k++)setTimeout(()=>fl(60,18,46,3,6),k*90)};
 $('close').onclick=()=>$('sur').classList.remove('open');
