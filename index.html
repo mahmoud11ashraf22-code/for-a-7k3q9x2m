@@ -70,6 +70,15 @@ h2{font-family:'Reem Kufi',sans-serif;font-size:2rem;color:#ffd9e8;margin-bottom
 .fl{position:fixed;bottom:-60px;z-index:1;pointer-events:none;animation:rise linear forwards}
 @keyframes rise{to{transform:translateY(-120vh) rotate(25deg);opacity:0}}
 footer{padding:30px;text-align:center;color:#c99ab5;font-size:.85rem;position:relative;z-index:2}
+.letter p{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
+.letter.in p{opacity:1;transform:none}
+.letter.in p:nth-child(2){transition-delay:.3s}.letter.in p:nth-child(3){transition-delay:.9s}.letter.in p:nth-child(4){transition-delay:1.5s}.letter.in p:nth-child(5){transition-delay:2.1s}.letter.in p:nth-child(6){transition-delay:2.7s}.letter.in p:nth-child(7){transition-delay:3.3s}.letter.in p:nth-child(8){transition-delay:3.9s}.letter.in p:nth-child(9){transition-delay:4.5s}
+h1{background:linear-gradient(90deg,#ffe3ee,#ff9ccb,#ffe3ee);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 5s linear infinite;text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,120,180,.55))}
+@keyframes sh{to{background-position:200% center}}
+.cur{-webkit-text-fill-color:initial}
+.tap{position:fixed;z-index:70;pointer-events:none;animation:tp 1.2s ease-out forwards}
+@keyframes tp{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -185,15 +194,18 @@ function fl(z,min,max,dmin,dmax){const e=document.createElementNS('http://www.w3
  e.setAttribute('class','fl');const s=min+Math.random()*(max-min);e.setAttribute('width',s);e.setAttribute('height',s);
  e.innerHTML='<use href="#hr"/>';e.style.left=Math.random()*94+'vw';e.style.opacity=.35+Math.random()*.5;
  e.style.animationDuration=(dmin+Math.random()*(dmax-dmin))+'s';if(z)e.style.zIndex=z;document.body.appendChild(e);setTimeout(()=>e.remove(),(dmax+1)*1000)}
-setInterval(()=>fl(0,12,32,7,13),600);
+setInterval(()=>{if(!paused&&document.querySelectorAll('.fl').length<18)fl(0,12,32,7,13)},700);
 // stars
 const cv=$('stars'),cx=cv.getContext('2d');let W,H,st=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6}))}
 rs();addEventListener('resize',rs);
-(function an(t){cx.clearRect(0,0,W,H);st.forEach(s=>{cx.globalAlpha=.3+.7*Math.abs(Math.sin(t/1200+s.p));cx.fillStyle='#ffd6e8';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});requestAnimationFrame(an)})(0);
+(function an(t){if(paused)return requestAnimationFrame(an);cx.clearRect(0,0,W,H);st.forEach(s=>{cx.globalAlpha=.3+.7*Math.abs(Math.sin(t/1200+s.p));cx.fillStyle='#ffd6e8';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});requestAnimationFrame(an)})(0);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+document.querySelectorAll('.letter').forEach(x=>io.observe(x));
+let paused=false;document.addEventListener('visibilitychange',()=>paused=document.hidden);
+addEventListener('pointerdown',e=>{if(e.target.closest('button,.env'))return;for(let k=0;k<6;k++){const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('class','tap');const z=14+Math.random()*12;h.setAttribute('width',z);h.setAttribute('height',z);h.innerHTML='<use href="#hr"/>';h.style.left=(e.clientX-z/2)+'px';h.style.top=(e.clientY-z/2)+'px';const a=Math.random()*6.28,r=40+Math.random()*50;h.style.setProperty('--x',Math.cos(a)*r+'px');h.style.setProperty('--y',(Math.sin(a)*r-30)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}});
 const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.3});
 document.querySelectorAll('.rc').forEach((x,i)=>{x.style.transitionDelay=(i%2)*.15+'s';io2.observe(x)});
 // surprise
